@@ -1,6 +1,6 @@
 # Relatório Programa Principal - Escritoras e Leitoras
 
-##Descrição do Problema
+## Descrição do Problema
 
 O problema dado de Leitras e Escritoras é caracterizado pela necessidade de threads de dois tipos, leitoras e escritoras, compartilharem um mesmo recurso, que nesse caso é uma única váriável correspondente ao número de identificação da thread que a escreveu.
 A execução deve seguir três regras: 
@@ -31,7 +31,7 @@ A função leitura implementada pelas threads leitoras é dada em duas partes.
 
 Na primeira, a thread utiliza o mutex ao entrar na função e ao chegar na sessão critíca, verifica se as condições necessárias para que ela leia estão sendo atendidas, se não, fica bloqueada pela variável de condição até que uma escritora termine uma escrita e libere o sinal que pode permitir que ela prossiga. Ao ser bloqueada, a thread entra na fila de leitoras, estrutura implementada pela variável `l_esp` que indica quantas leitoras estão esperando para ler. Ao receber o sinal emitido por uma escritora, a leitora confere se as condições estão sendo atendidas antes de sair, caso não esteja, caso que pode ocorrer já que uma outra thread pode ter sido mais rápida, a thread volta pra fila.
 
-Caso as condições estejam sendo satisfeitas, a leitora sai da fila e realiza a leitura, escrevendo o valor da variável em um arquivo que leva o nome de sua id (variável de identificação da thread), encerrando assim a primeira parte da leitura. A parte do código descrita pode ser vista abaixo, as partes de escrita no arquivo log foram tiradas para uma melhor compreensão.
+Caso as condições estejam sendo satisfeitas, a leitora sai da fila e decrementa a variável `l_esp`. Começa assim a leitura, onde a thread lê o valor da variável compartilhada e escreve em um arquivo que leva o nome de sua id (variável de identificação da thread), encerrando assim a primeira parte da leitura. A parte do código descrita pode ser vista abaixo, as partes de escrita no arquivo log foram tiradas para uma melhor compreensão.
 
 ``` c
     int comeca_leitura(int i) {
